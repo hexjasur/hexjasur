@@ -312,6 +312,80 @@ def scene_forest(t):
     return out, css
 
 
+def scene_buta(t):
+    rnd = random.Random(5)
+    leaf = "M0 0C-7-6-7-16 0-24C7-16 7-6 0 0Z"
+    css = ("@keyframes bu{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}.bu{animation:bu 3.6s ease-in-out infinite alternate}"
+           "@keyframes up{0%{transform:scale(.05)}16%{transform:scale(1.05)}20%,94%{transform:scale(1)}100%{transform:scale(.05)}}"
+           ".up{animation:up 13s ease-in-out infinite}")
+    out = f'<path d="M0 158q155-12 310-3t310-3V180H0Z" fill="{t["sage"]}" opacity=".45"/>'
+    # berry, bloom and autumn bushes: x, size, leaf colours, extras
+    for k, (bx, size, cols, extra) in enumerate([(118, .82, ("sage", "leaf"), "berry"), (310, 1.08, ("leaf", "sage"), "bloom"), (502, .82, ("clay", "blush"), "")]):
+        twigs = "".join(f'<path d="M0 0Q{x * .2:.0f} {y * .6:.0f} {x} {y}" fill="none" stroke="{t["mute"]}" stroke-width="3.5" stroke-linecap="round"/>'
+                        for x, y in ((-52, -50), (-26, -82), (4, -96), (30, -80), (54, -48)))
+        leaves = {c: "" for c in cols}
+        for i in range(110):
+            a, r = rnd.uniform(0, 2 * math.pi), rnd.random() ** .5
+            x, y = 70 * r * math.cos(a), -60 + 50 * r * math.sin(a)
+            turn = math.degrees(math.atan2(x, 60 - y - 60)) * .8 + rnd.uniform(-45, 45)
+            leaves[cols[i % 3 == 0]] += f'<path d="{leaf}" transform="translate({x:.0f} {y + 8:.0f}) rotate({turn:.0f}) scale({rnd.uniform(.7, 1.05):.2f})"/>'
+        crown = "".join(f'<g fill="{t[c]}" stroke="{t["panel"]}" stroke-width="1.2">{p}</g>' for c, p in leaves.items())
+        for x, y in ((-44, -52), (-20, -86), (8, -58), (30, -90), (48, -48), (-14, -28), (28, -24)):
+            if extra == "bloom":
+                crown += flower(x, y, 13, t)
+            elif extra == "berry":
+                crown += "".join(f'<circle cx="{x + i}" cy="{y + j}" r="4.5" fill="{t["clay"]}"/>' for i, j in ((-4, 0), (4, 1), (0, 7)))
+        out += (f'<ellipse cx="{bx}" cy="161" rx="{66 * size:.0f}" ry="7" fill="{t["ink"] if t["bg"] == "#FBF6EC" else t["bg2"]}" opacity=".22"/>'
+                f'<g transform="translate({bx} 162) scale({size})"><g class="up" style="animation-delay:{k * .5 - 3:.1f}s"><g class="bu" style="animation-delay:{-k * 1.3:.1f}s">{twigs}{crown}</g></g></g>')
+    css += "@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(-46px,92px) rotate(300deg);opacity:0}}"
+    for i in range(5):
+        out += (f'<g transform="translate({470 + i * 22} {66 + i % 2 * 8})"><path d="{leaf}" fill="{t["clay" if i % 2 else "blush"]}" '
+                f'style="animation:fall 6s linear {-i * 1.3:.1f}s infinite"/></g>')
+    return out, css
+
+
+def scene_flora(t):
+    css = "@keyframes st{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}.st{animation:st 4s ease-in-out infinite alternate}"
+    petal = "M0 0C-15-12-16-34 0-50C16-34 15-12 0 0Z"
+    used = set()
+
+    def opening(angle, scale, fill, d=petal):
+        """One petal that turns from the bud (upright) to its open angle."""
+        nonlocal css
+        key = f"{'m' if angle < 0 else 'p'}{abs(round(angle))}"
+        if key not in used:
+            used.add(key)
+            css += (f"@keyframes {key}{{0%,8%,100%{{transform:rotate({angle * .12:.1f}deg) scale(.72)}}38%,82%{{transform:rotate({angle:.1f}deg) scale(1)}}}}"
+                    f".{key}{{transform:rotate({angle:.1f}deg);animation:{key} 9s ease-in-out infinite}}")
+        return f'<g transform="scale({scale})"><path class="{key}" d="{d}" fill="{fill}" stroke="{t["bg"]}" stroke-width="1.8"/></g>'
+
+    def stem(h):
+        return (f'<path d="M0 0Q-5 {-h / 2:.0f} 0 {-h}" fill="none" stroke="{t["sage"]}" stroke-width="5" stroke-linecap="round"/>'
+                f'<path d="M-1-8C-28-14-34-36-32-52C-16-42-4-28-1-8Z" fill="{t["sage"]}"/><path d="M1-6C24-10 32-26 32-42C16-34 4-24 1-6Z" fill="{t["sage"]}"/>')
+
+    tulip = stem(66) + '<g transform="translate(0 -62)">' + "".join(opening(a, 1.05, t[c]) for a, c in ((-34, "blush"), (34, "blush"), (-17, "clay"), (17, "clay"), (0, "blush"))) + "</g>"
+    poppy = (stem(84) + '<g transform="translate(0 -88)">'
+             + "".join(opening(a, .86, t["blush" if i % 2 else "clay"]) for i, a in enumerate((-150, 150, -90, 90, -30, 30)))
+             + f'<circle r="9" fill="{t["leaf"]}"/><circle r="4" fill="{t["ink"]}"/></g>')
+    rosette = ('<g transform="translate(0 -22)">'
+               + "".join(opening(a, 1.2, t["sage"]) for a in (-84, 84, -62, 62)) + "".join(opening(a, 1.1, t["leaf"]) for a in (-42, 42, -21, 21))
+               + opening(0, .95, t["blush"]) + "</g>")
+    ribs = "".join(f'<ellipse cx="0" cy="-42" rx="{r}" ry="42" fill="none" stroke="{t["bg"]}" stroke-width="2.5"/>' for r in (12, 28, 41))
+    spines = "".join(f'<path d="M{x}{y:+d}l-5-5m5 5l5-5m-5 5v-7" stroke="{t["ink"]}" stroke-width="1.6" stroke-linecap="round"/>'
+                     for x in (-28, -12, 12, 28) for y in (-58, -40, -22))
+    cactus = (f'<ellipse cx="0" cy="-42" rx="50" ry="42" fill="{t["sage"]}"/>{ribs}{spines}<g transform="translate(0 -80)">'
+              + "".join(opening(a, .5, t["clay"]) for a in (-62, 62, -31, 31, 0)) + "</g>")
+
+    out = ""
+    for i, (plant, back) in enumerate(((tulip, "sun"), (poppy, "leaf"), (rosette, "sun"), (cactus, "leaf"))):
+        x = 88 + i * 148
+        sway = "st" if i < 2 else ""
+        out += (f'<path d="M{x - 62} 180V80a62 62 0 0 1 124 0V180Z" fill="{t[back]}" opacity="{".55" if back == "sun" else ".3"}"/>'
+                f'<g transform="translate({x} 160)"><g class="{sway}" style="animation-delay:{-i * 1.4:.1f}s">{plant}</g></g>')
+    out += f'<path d="M0 160H620V180H0Z" fill="{t["bg"]}"/><path d="M0 160H620" stroke="{t["line"]}" stroke-width="2.5"/>'
+    return out, css
+
+
 PROJECTS = [
     ("numeric-methods", "Numeric Methods", ["Numerical methods solved step by step,", "on the web, desktop and Android."], "TypeScript / Tauri", scene_numeric),
     ("yolnoma", "Yolnoma", ["One desktop workspace for developer,", "network, media and AI tools."], "React / Rust / Tauri", scene_yolnoma),
@@ -321,6 +395,8 @@ PROJECTS = [
     ("hexlab", "hexlab", ["Wave Lab, a 3D pool with a real wave", "solver, and Repo Doctor for GitHub."], "Browser / Simulation", scene_waves),
     ("3d-viewer", "glb-viewer", ["Drop in a glTF model, inspect it, play", "its clips and export a PNG."], "React / three.js", scene_viewer),
     ("forest", "Forest", ["A 3D forest walk with weather, a", "campsite and procedural sound."], "three.js / Web Audio", scene_forest),
+    ("three-buta", "three-buta", ["Procedural 3D bushes with real leaves,", "wind, growth, flowers and berries."], "three.js / npm", scene_buta),
+    ("three-flora", "three-flora", ["12 real rare plants in procedural 3D", "that open from bud to bloom."], "three.js / npm", scene_flora),
 ]
 
 

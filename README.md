@@ -78,10 +78,18 @@ I enjoy working with JavaScript and TypeScript, exploring Rust and Tauri for nat
       <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/card-forest-dark.svg" />
       <img src="./assets/profile/card-forest-light.svg" alt="Forest: a 3D forest walk with weather and sound" width="405" />
     </picture></a>
+  <a href="https://github.com/hexjasur/three-buta"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/card-three-buta-dark.svg" />
+      <img src="./assets/profile/card-three-buta-light.svg" alt="three-buta: procedural 3D bushes for Three.js with wind, flowers and berries" width="405" />
+    </picture></a>
+  <a href="https://github.com/hexjasur/three-flora"><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/card-three-flora-dark.svg" />
+      <img src="./assets/profile/card-three-flora-light.svg" alt="three-flora: 12 real rare plants in procedural 3D that open from bud to bloom" width="405" />
+    </picture></a>
 </div>
 
 <p align="center">
-  Try them in the browser: <a href="https://sonli-usullar.uz">Numeric Methods</a> · <a href="https://hexjasur.github.io/3d-viewer/">glb-viewer</a>
+  Try them in the browser: <a href="https://sonli-usullar.uz">Numeric Methods</a> · <a href="https://hexjasur.github.io/3d-viewer/">glb-viewer</a> · <a href="https://hexjasur.github.io/three-buta/">three-buta</a> · <a href="https://hexjasur.github.io/three-flora/">three-flora</a>
   <br />
   <a href="https://github.com/hexjasur?tab=repositories">All repositories</a>
 </p>
