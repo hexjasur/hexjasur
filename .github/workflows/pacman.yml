@@ -2,7 +2,7 @@ name: Generate arcade contribution graphs
 
 on:
   schedule:
-    - cron: "17 0 * * *"
+    - cron: "17 0 * * 1"
   workflow_dispatch:
   push:
     # Any branch, but only when this file changes.
