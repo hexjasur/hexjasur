@@ -119,7 +119,7 @@ I enjoy working with JavaScript and TypeScript, exploring Rust and Tauri for nat
 
 ## Contribution arcade
 
-My contribution graph from the past year, played as a game. It is regenerated every night.
+My contribution graph from the past year, played as a game. It is regenerated every week.
 
 <div align="center">
   <picture>
