@@ -50,7 +50,7 @@ I enjoy working with JavaScript and TypeScript, exploring Rust and Tauri for nat
       <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/card-numeric-methods-dark.svg" />
       <img src="./assets/profile/card-numeric-methods-light.svg" alt="Numeric Methods: numerical methods solved step by step on the web, desktop and Android" width="405" />
     </picture></a>
-  <a href="https://github.com/hexjasur/Yolnoma-App"><picture>
+  <a href="https://app.yolnoma.uz"><picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/profile/card-yolnoma-dark.svg" />
       <img src="./assets/profile/card-yolnoma-light.svg" alt="Yolnoma: one desktop workspace for developer, network, media and AI tools" width="405" />
     </picture></a>
